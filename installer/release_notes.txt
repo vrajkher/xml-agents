@@ -1,0 +1,19 @@
+Hermes Agent 0.1.0
+==================
+
+First public build.
+
+Installer payload ships:
+  - HermesSetup.bat           one-click entry (self-elevates)
+  - bootstrap.ps1             PowerShell bootstrap
+  - installer_gui.py          Tkinter configuration wizard
+  - hermes/                   Python agent package
+  - requirements.txt
+  - README.md, QUICKSTART.md, TROUBLESHOOTING.md, .env.example
+
+Security:
+  - API keys never land in the .env file; stored encrypted via Windows DPAPI
+    at %LOCALAPPDATA%\Hermes\secrets.dat.
+  - bootstrap.ps1 uses -ExecutionPolicy Bypass only for its own invocation —
+    no changes to machine policy.
+  - All downloads fetched over HTTPS with retry + timeout.
